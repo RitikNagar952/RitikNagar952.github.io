@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ritik Nagar | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Source+Code+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* --- Circuit Board Aesthetic with Electric Blue Theme --- */
+        :root {
+            --primary-color: #00e5ff; /* Electric Cyan */
+            --secondary-color: #ff6b35; /* Voltage Orange */
+            --background-color: #0a0e1a;
+            --text-color: #e0e7ff;
+            --card-background: #0f1420;
+            --text-secondary-color: #94a3b8;
+            --accent-glow: #00e5ff;
+            --header-font: 'Orbitron', sans-serif;
+            --body-font: 'Source Code Pro', monospace;
+            --grid-color: rgba(0, 229, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0; 
+            box-sizing: border-box;
+        }
+
+        html { 
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--body-font);
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Circuit Board Background Pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(var(--grid-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.3;
+        }
+
+        /* Animated circuit paths */
+        .circuit-line {
+            position: fixed;
+            background: linear-gradient(90deg, transparent, var(--accent-glow), transparent);
+            height: 2px;
+            width: 200px;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.4;
+            animation: circuit-flow 8s linear infinite;
+        }
+
+        @keyframes circuit-flow {
+            0% { transform: translateX(-200px); opacity: 0; }
+            50% { opacity: 0.4; }
+            100% { transform: translateX(calc(100vw + 200px)); opacity: 0; }
+        }
+
+        .circuit-line:nth-child(1) { top: 20%; animation-delay: 0s; }
+        .circuit-line:nth-child(2) { top: 50%; animation-delay: 2s; }
+        .circuit-line:nth-child(3) { top: 80%; animation-delay: 4s; }
+
+        h1, h2, h3 {
+            font-family: var(--header-font);
+            font-weight: 700;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 3rem;
+            position: relative;
+            text-shadow: 0 0 20px rgba(0, 229, 255, 0.5);
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            background: rgba(10, 14, 26, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 5%;
+            border-bottom: 1px solid rgba(0, 229, 255, 0.2);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            font-family: var(--header-font);
+            color: var(--primary-color);
+            text-shadow: 0 0 20px var(--accent-glow);
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            font-family: var(--header-font);
+            letter-spacing: 1px;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+            text-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        /* --- Resume Button --- */
+        nav .resume-btn {
+            border: 2px solid var(--primary-color);
+            padding: 0.5rem 1.2rem;
+            border-radius: 0;
+            transition: all 0.3s;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+        }
+
+        nav .resume-btn::after {
+            display: none;
+        }
+
+        nav .resume-btn:hover {
+            background-color: var(--primary-color);
+            color: var(--background-color);
+            box-shadow: 0 0 25px var(--accent-glow);
+            transform: translateY(-2px);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            background: linear-gradient(135deg, #0a0e1a 0%, #1a1f35 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 229, 255, 0.1) 0%, transparent 70%);
+            animation: pulse-glow 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .hero-content {
+            z-index: 10;
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out;
+            text-shadow: 0 0 30px rgba(0, 229, 255, 0.6);
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.4rem;
+            font-family: var(--body-font);
+            color: var(--text-secondary-color);
+            margin-bottom: 1rem;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .hero-content .tagline {
+            font-size: 1.8rem;
+            font-family: var(--header-font);
+            color: var(--primary-color);
+            margin-top: 1rem;
+            font-weight: 600;
+            animation: fadeInUp 1.4s ease-out;
+        }
+
+        #typewriter-text {
+            display: inline-block;
+            border-right: 3px solid var(--primary-color);
+            padding-right: 8px;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Rank Badge */
+        .rank-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--secondary-color), #ff8c42);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 0;
+            font-family: var(--header-font);
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-top: 2rem;
+            box-shadow: 0 0 30px rgba(255, 107, 53, 0.6);
+            animation: fadeInUp 1.6s ease-out;
+            letter-spacing: 2px;
+        }
+
+        /* --- Content Sections --- */
+        .content-section {
+            padding: 6rem 10%;
+            background-color: var(--background-color);
+            position: relative;
+            z-index: 2;
+        }
+
+        .content-section p {
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-secondary-color);
+        }
+
+        /* --- Education Section --- */
+        .education-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .education-item {
+            background: var(--card-background);
+            padding: 2rem;
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .education-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .education-item:hover::before {
+            transform: scaleX(1);
+        }
+
+        .education-item:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 30px rgba(0, 229, 255, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .education-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--primary-color);
+        }
+
+        .education-item p {
+            color: var(--text-secondary-color);
+            font-size: 1rem;
+            margin: 0.3rem 0;
+        }
+
+        .education-item .score {
+            color: var(--secondary-color);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+        }
+
+        .education-item .period {
+            color: var(--primary-color);
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        /* --- Project Cards --- */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: var(--card-background);
+            border: 1px solid rgba(0, 229, 255, 0.15);
+            overflow: hidden;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 2px solid transparent;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)) border-box;
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .card:hover::after {
+            opacity: 1;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 229, 255, 0.3);
+        }
+
+        .card-content {
+            padding: 2rem;
+        }
+
+        .card-content h3 {
+            margin-bottom: 1rem;
+            font-size: 1.6rem;
+            color: var(--primary-color);
+        }
+
+        .card-content p {
+            font-size: 1rem;
+            color: var(--text-secondary-color);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .card-content .mentor {
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 1rem;
+        }
+
+        .tags span {
+            background: rgba(0, 229, 255, 0.1);
+            color: var(--primary-color);
+            padding: 0.4rem 0.9rem;
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            font-size: 0.85rem;
+            font-family: var(--header-font);
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .tags span:hover {
+            background: rgba(0, 229, 255, 0.2);
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+        }
+
+        /* --- Skills Section --- */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .skill-category {
+            background: var(--card-background);
+            padding: 2rem;
+            border-left: 4px solid var(--primary-color);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-category::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .skill-category:hover::before {
+            left: 100%;
+        }
+
+        .skill-category:hover {
+            border-left-color: var(--secondary-color);
+            box-shadow: 0 0 30px rgba(0, 229, 255, 0.2);
+            transform: translateX(10px);
+        }
+
+        .skill-category h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .skill-category p {
+            color: var(--text-secondary-color);
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        /* --- Achievements Section --- */
+        .achievements-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            max-width: 900px;
+            margin: 2rem auto;
+        }
+
+        .achievement-item {
+            background: var(--card-background);
+            padding: 1.5rem 2rem;
+            border-left: 4px solid var(--secondary-color);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .achievement-item::before {
+            content: '⚡';
+            position: absolute;
+            left: -25px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .achievement-item:hover::before {
+            opacity: 1;
+            left: -35px;
+        }
+
+        .achievement-item:hover {
+            border-left-color: var(--primary-color);
+            box-shadow: 0 0 25px rgba(255, 107, 53, 0.3);
+            transform: translateX(10px);
+        }
+
+        .achievement-item p {
+            color: var(--text-color);
+            font-size: 1.05rem;
+            margin: 0;
+        }
+
+        /* --- Coursework Section --- */
+        .coursework-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .course-tag {
+            background: var(--card-background);
+            color: var(--primary-color);
+            padding: 0.8rem 1.5rem;
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            font-family: var(--body-font);
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .course-tag:hover {
+            background: rgba(0, 229, 255, 0.1);
+            border-color: var(--primary-color);
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.4);
+            transform: translateY(-3px);
+        }
+
+        /* --- Contact Section --- */
+        .contact-content {
+            text-align: center;
+        }
+
+        .contact-content h2 {
+            color: white;
+            text-shadow: 0 0 30px rgba(0, 229, 255, 0.8);
+        }
+
+        .contact-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: var(--text-secondary-color);
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1rem 2rem;
+            background: transparent;
+            color: var(--primary-color);
+            text-decoration: none;
+            border: 2px solid var(--primary-color);
+            font-weight: 600;
+            font-family: var(--header-font);
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-color);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .contact-btn:hover::before {
+            left: 0;
+        }
+
+        .contact-btn:hover {
+            color: var(--background-color);
+            box-shadow: 0 0 30px var(--accent-glow);
+            transform: translateY(-3px);
+        }
+
+        .contact-btn i {
+            font-size: 1.2rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 2.5rem;
+            background-color: #050810;
+            border-top: 1px solid rgba(0, 229, 255, 0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        footer p {
+            color: var(--text-secondary-color);
+            font-family: var(--body-font);
+        }
+
+        /* --- Animations --- */
+        .hidden {
+            opacity: 0;
+            filter: blur(5px);
+            transform: translateY(50px);
+            transition: all 1s;
+        }
+
+        .show {
+            opacity: 1;
+            filter: blur(0);
+            transform: translateY(0);
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .content-section {
+                padding: 4rem 5%;
+            }
+            
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .education-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated circuit lines -->
+    <div class="circuit-line"></div>
+    <div class="circuit-line"></div>
+    <div class="circuit-line"></div>
+
+    <header>
+        <nav>
+            <div class="logo">RN</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="RESUME.pdf" class="resume-btn">Resume</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>RITIK NAGAR</h1>
+                <p class="subtitle">b23ee1061@iitj.ac.in | +91-9521135479</p>
+                <p class="tagline"><span id="typewriter-text"></span></p>
+                <div class="rank-badge">⚡ DEPARTMENTAL RANK #2 ⚡</div>
+            </div>
+        </section>
+
+        <section id="about" class="content-section hidden">
+            <h2>About Me</h2>
+            <p>
+                I am a dedicated Electrical Engineering student at the Indian Institute of Technology, Jodhpur, with a strong passion for analog circuit design, digital systems, and in-memory computing. With a departmental rank of 2 and a CGPA of 8.73, I am committed to pushing the boundaries of hardware design and computational innovation. My expertise spans from high-speed sense amplifiers to MIPS processor implementations, and I thrive on solving complex engineering challenges with precision and creativity.
+            </p>
+        </section>
+        
+        <section id="education" class="content-section hidden">
+            <h2>Education</h2>
+            <div class="education-container"></div>
+        </section>
+
+        <section id="projects" class="content-section hidden">
+            <h2>Projects</h2>
+            <div class="project-grid"></div>
+        </section>
+
+        <section id="skills" class="content-section hidden">
+            <h2>Technical Skills</h2>
+            <div class="skills-container"></div>
+        </section>
+
+        <section id="coursework" class="content-section hidden">
+            <h2>Relevant Coursework</h2>
+            <div class="coursework-container"></div>
+        </section>
+
+        <section id="achievements" class="content-section hidden">
+            <h2>Achievements</h2>
+            <div class="achievements-container"></div>
+        </section>
+
+        <section id="contact" class="content-section">
+            <div class="contact-content hidden">
+                <h2>Get In Touch</h2>
+                <p>Let's collaborate on innovative hardware solutions and cutting-edge engineering projects!</p>
+                <div class="contact-buttons">
+                    <a href="mailto:b23ee1061@iitj.ac.in" class="contact-btn">
+                        <i class="fas fa-envelope"></i>
+                        Email Me
+                    </a>
+                    <a href="mailto:ritiknagar9521@gmail.com" class="contact-btn">
+                        <i class="fas fa-envelope"></i>
+                        Personal Email
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Ritik Nagar. Crafted with precision and voltage.</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+
+            // --- PORTFOLIO DATA ---
+            const educationData = [
+                {
+                    degree: 'Bachelor of Technology',
+                    major: 'Electrical Engineering',
+                    institution: 'Indian Institute of Technology, Jodhpur',
+                    period: '2023 - Present',
+                    score: 'CGPA: 8.73/10'
+                },
+                {
+                    degree: 'Senior Secondary',
+                    major: 'RBSE Board',
+                    institution: 'Rajasthan Board of Secondary Education',
+                    period: '2023',
+                    score: '92.8%'
+                },
+                {
+                    degree: 'Secondary',
+                    major: 'CBSE Board',
+                    institution: 'Central Board of Secondary Education',
+                    period: '2021',
+                    score: '92.4%'
+                }
+            ];
+
+            const projectData = [
+                {
+                    title: 'Sense Amplifier for In-Memory Computing',
+                    description: 'Designed and simulated a small-scale in-memory computing testbench using Cadence Virtuoso and Spectre, including 9T SRAM cells, write driver, precharge circuit, and a high-speed sense amplifier. Optimized the sense amplifier to reliably detect small bitline voltage differences and enabled in-memory logic operations, successfully demonstrating OR and NOR computation.',
+                    mentor: 'Mentor: Dr. Amandeep Kaur',
+                    tags: ['Cadence Virtuoso', 'Spectre', 'SRAM', 'Circuit Design', 'PVT Analysis', 'Monte Carlo Simulation'],
+                    details: 'Performed extensive verification using ADE XL, including PVT corner analysis and Monte Carlo simulations to evaluate robustness against process, voltage, temperature, and device mismatch variations.'
+                },
+                {
+                    title: 'MIPS Processor in Logisim',
+                    description: 'Designed and implemented a complete MIPS processor in Logisim with Program Counter, Instruction Memory, Data Memory, Register File, ALU, and Control Unit. Implemented full instruction fetch, decode, execute, and write-back datapath supporting R-type, addi, lw, sw, and beq instructions.',
+                    mentor: 'Course Project: Computer Organization and Architecture',
+                    tags: ['Logisim', 'MIPS', 'Digital Design', 'Computer Architecture', 'Assembly Language'],
+                    details: 'Wrote MIPS assembly programs and used MARS to convert them into machine code and loaded them into instruction memory for simulation and verification.'
+                },
+                {
+                    title: 'In Memory Graph Based Database',
+                    description: 'Developed a graph-based database supporting efficient CRUD functionalities, utilizing graph structures (nodes and edges) for optimal data representation and querying, similar to Neo4j.',
+                    mentor: 'Dr. Dip Sankar Banerjee',
+                    tags: ['C++', 'Python', 'Git', 'Data-Handing'],
+                    details: 'Implemented algorithms for graph traversal, indexing, and query execution, ensuring low-latency data retrieval and updates while maintaining scalability and performance.'
+                }
+            ];
+
+            const skillsData = [
+                {
+                    category: 'Programming Languages',
+                    skills: 'C, C++, Python'
+                },
+                {
+                    category: 'Hardware & Circuit Tools',
+                    skills: 'Cadence Virtuoso, Spectre, Logisim, Keil µVision, MARS'
+                },
+                {
+                    category: 'Core Competencies',
+                    skills: 'Arduino, Analog Circuit Design, Digital Systems, Problem Solving, In-Memory Computing'
+                }
+            ];
+
+            const courseworkData = [
+                'Analog Circuits',
+                'Signals and Systems',
+                'Probability Statistics and Stochastic Process',
+                'Digital Design',
+                'Circuit Theory',
+                'Control Systems',
+                'Computer Organization and Architecture'
+            ];
+
+            const achievementsData = [
+                'Secured Departmental Rank 2 with CGPA of 8.73/10',
+                'Qualified JEE Advanced 2023, recognized among the top engineering aspirants in India',
+                'Ranked in the top 1% among over 10 lakh candidates in JEE Mains'
+            ];
+
+            // --- DYNAMIC CONTENT RENDERING ---
+
+            // Education
+            const educationContainer = document.querySelector('.education-container');
+            educationData.forEach(edu => {
+                const item = document.createElement('div');
+                item.className = 'education-item';
+                item.innerHTML = `
+                    <h3>${edu.degree}</h3>
+                    <p style="color: var(--primary-color); font-weight: 600;">${edu.major}</p>
+                    <p>${edu.institution}</p>
+                    <p class="score">${edu.score}</p>
+                    <p class="period">${edu.period}</p>
+                `;
+                educationContainer.appendChild(item);
+            });
+
+            // Projects
+            const projectGrid = document.querySelector('.project-grid');
+            projectData.forEach(proj => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="card-content">
+                        <h3>${proj.title}</h3>
+                        <p class="mentor">${proj.mentor}</p>
+                        <p>${proj.description}</p>
+                        ${proj.details ? `<p style="margin-top: 1rem; font-size: 0.95rem;">${proj.details}</p>` : ''}
+                        <div class="tags">
+                            ${proj.tags.map(tag => `<span>${tag}</span>`).join('')}
+                        </div>
+                    </div>`;
+                projectGrid.appendChild(card);
+            });
+
+            // Skills
+            const skillsContainer = document.querySelector('.skills-container');
+            skillsData.forEach(skillCat => {
+                const categoryDiv = document.createElement('div');
+                categoryDiv.className = 'skill-category';
+                categoryDiv.innerHTML = `<h3>${skillCat.category}</h3><p>${skillCat.skills}</p>`;
+                skillsContainer.appendChild(categoryDiv);
+            });
+
+            // Coursework
+            const courseworkContainer = document.querySelector('.coursework-container');
+            courseworkData.forEach(course => {
+                const tag = document.createElement('div');
+                tag.className = 'course-tag';
+                tag.textContent = course;
+                courseworkContainer.appendChild(tag);
+            });
+
+            // Achievements
+            const achievementsContainer = document.querySelector('.achievements-container');
+            achievementsData.forEach(achievement => {
+                const item = document.createElement('div');
+                item.className = 'achievement-item';
+                item.innerHTML = `<p>${achievement}</p>`;
+                achievementsContainer.appendChild(item);
+            });
+
+            // --- Typewriter Effect ---
+            const typewriterElement = document.getElementById('typewriter-text');
+            const textToType = "Electrical Engineering | IIT Jodhpur | Analog & Digital Design";
+            let charIndex = 0;
+
+            function type() {
+                if (charIndex < textToType.length) {
+                    typewriterElement.textContent += textToType.charAt(charIndex);
+                    charIndex++;
+                    setTimeout(type, 80);
+                }
+            }
+
+            setTimeout(type, 500);
+
+            // --- Smooth Scrolling ---
+            const navLinks = document.querySelectorAll('nav a');
+            navLinks.forEach(link => {
+                if (link.getAttribute('href').startsWith('#')) {
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const targetId = this.getAttribute('href');
+                        const targetElement = document.querySelector(targetId);
+                        if (targetElement) {
+                            targetElement.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                        }
+                    });
+                }
+            });
+
+            // --- Scroll Animation ---
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('show');
+                    }
+                });
+            });
+
+            const hiddenElements = document.querySelectorAll('.hidden');
+            hiddenElements.forEach((el) => observer.observe(el));
+
+        });
+    </script>
+</body>
+</html>
